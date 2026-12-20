@@ -17,11 +17,11 @@ export function Terminal() {
       command: "welcome",
       output: (
         <div className="space-y-1 text-xs">
-          <p className="text-[#00a86b] dark:text-[#00f5a0] font-semibold">
+          <p className="text-emerald-700 dark:text-accent-emerald font-semibold">
             HENOK-OS v4.2.0-LTS [Quantum Terminal Active]
           </p>
           <p className="text-slate-600 dark:text-text-secondary">
-            Welcome, visitor. Type <span className="text-[#0099bb] dark:text-[#00d4ff] font-bold">help</span> or click a quick-action command below.
+            Welcome, visitor. Type <span className="text-[#0e7490] dark:text-primary font-bold">help</span> or click a quick-action command below.
           </p>
         </div>
       ),
@@ -55,10 +55,10 @@ export function Terminal() {
           <div className="space-y-1.5 text-xs text-slate-600 dark:text-text-secondary">
             <p className="text-slate-900 dark:text-white font-semibold">Available Commands:</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
-              <div><span className="text-[#00a86b] dark:text-[#00f5a0]">bio</span> - Who I am</div>
+              <div><span className="text-emerald-700 dark:text-accent-emerald">bio</span> - Who I am</div>
               <div><span className="text-emerald-600 dark:text-emerald-400">experience</span> - INSA work</div>
-              <div><span className="text-[#0099bb] dark:text-[#00d4ff]">skills</span> - Tech stack breakdown</div>
-              <div><span className="text-[#d97706] dark:text-[#ffb800]">projects</span> - Featured architectures</div>
+              <div><span className="text-[#0e7490] dark:text-primary">skills</span> - Tech stack breakdown</div>
+              <div><span className="text-violet-700 dark:text-violet-300">projects</span> - Featured architectures</div>
               <div><span className="text-emerald-600 dark:text-emerald-400">contact</span> - Get in touch</div>
               <div><span className="text-cyan-600 dark:text-cyan-400">hire</span> - Employment availability</div>
               <div><span className="text-red-500 dark:text-red-400">clear</span> - Clear terminal window</div>
@@ -75,7 +75,7 @@ export function Terminal() {
             <p><strong className="text-slate-950 dark:text-white font-bold">Education:</strong> B.Sc. in Software Engineering, Mekelle University (2027)</p>
             <p><strong className="text-slate-950 dark:text-white font-bold">Experience:</strong> INSA · AI-assisted Android security analysis (Jul 2026 – Present) · Software Engineering Intern (Feb – Jun 2026)</p>
             <p><strong className="text-slate-950 dark:text-white font-bold">Location:</strong> {personalInfo.location}</p>
-            <p className="text-[#008855] dark:text-[#00f5a0] pt-1 font-semibold">
+            <p className="text-[#008855] dark:text-accent-emerald pt-1 font-semibold">
               &quot;Specializing in React, Next.js, Node.js, and PostgreSQL. Passionate about solving real-world problems through clean architecture and modern development practices.&quot;
             </p>
           </div>
@@ -99,10 +99,10 @@ export function Terminal() {
       case "skills":
         output = (
           <div className="text-xs space-y-1.5">
-            <p><span className="text-[#0077aa] dark:text-[#00d4ff] font-bold">Frontend:</span> React.js, Next.js, TypeScript, TailwindCSS, HTML5, CSS3, Framer Motion</p>
-            <p><span className="text-[#008855] dark:text-[#00f5a0] font-bold">Backend:</span> Node.js, Express.js, NestJS, Spring Boot</p>
+            <p><span className="text-[#0077aa] dark:text-primary font-bold">Frontend:</span> React.js, Next.js, TypeScript, TailwindCSS, HTML5, CSS3, Framer Motion</p>
+            <p><span className="text-[#008855] dark:text-accent-emerald font-bold">Backend:</span> Node.js, Express.js, NestJS, Spring Boot</p>
             <p><span className="text-[#2563eb] dark:text-[#60a5fa] font-bold">Database:</span> PostgreSQL, MongoDB, SQL, Redis</p>
-            <p><span className="text-[#d97706] dark:text-[#ffb800] font-bold">Tools:</span> Git, GitHub, Docker, Swagger, Trello, VS Code</p>
+            <p><span className="text-violet-700 dark:text-violet-300 font-bold">Tools:</span> Git, GitHub, Docker, Swagger, Trello, VS Code</p>
           </div>
         );
         break;
@@ -110,12 +110,12 @@ export function Terminal() {
       case "projects":
         output = (
           <div className="text-xs space-y-1.5 text-slate-600 dark:text-text-secondary">
-            <p>1. <strong className="text-slate-900 dark:text-white">PlayStation Tournament App</strong> — Swiss-system gaming platform (<a href="https://bekisha.vercel.app" target="_blank" rel="noreferrer" className="text-[#0099bb] dark:text-[#00d4ff] underline">bekisha.vercel.app</a>)</p>
-            <p>2. <strong className="text-slate-900 dark:text-white">Maedot Consulting</strong> — Construction consulting & analytics (<a href="https://maedot-consultant.vercel.app" target="_blank" rel="noreferrer" className="text-[#0099bb] dark:text-[#00d4ff] underline">maedot-consultant.vercel.app</a>)</p>
-            <p>3. <strong className="text-slate-900 dark:text-white">Yzezun Delivery System</strong> — Real-time food delivery tracking (<a href="https://yzezun.vercel.app" target="_blank" rel="noreferrer" className="text-[#0099bb] dark:text-[#00d4ff] underline">yzezun.vercel.app</a>)</p>
-            <p>4. <strong className="text-slate-900 dark:text-white">EasyRentX</strong> — Vehicle rental & booking system (<a href="https://easy-rent-h.vercel.app" target="_blank" rel="noreferrer" className="text-[#0099bb] dark:text-[#00d4ff] underline">easy-rent-h.vercel.app</a>)</p>
-            <p>5. <strong className="text-slate-900 dark:text-white">HeniChat</strong> — Real-time chat with Next.js & Firebase (<a href="https://heni-chat-h.vercel.app" target="_blank" rel="noreferrer" className="text-[#0099bb] dark:text-[#00d4ff] underline">heni-chat-h.vercel.app</a>)</p>
-            <p>6. <strong className="text-slate-900 dark:text-white">Lena Garment Store</strong> — Luxury e-commerce store with Stripe (<a href="https://lena-luxe-wear.vercel.app" target="_blank" rel="noreferrer" className="text-[#0099bb] dark:text-[#00d4ff] underline">lena-luxe-wear.vercel.app</a>)</p>
+            <p>1. <strong className="text-slate-900 dark:text-white">PlayStation Tournament App</strong> — Swiss-system gaming platform (<a href="https://bekisha.vercel.app" target="_blank" rel="noreferrer" className="text-[#0e7490] dark:text-primary underline">bekisha.vercel.app</a>)</p>
+            <p>2. <strong className="text-slate-900 dark:text-white">Maedot Consulting</strong> — Construction consulting & analytics (<a href="https://maedot-consultant.vercel.app" target="_blank" rel="noreferrer" className="text-[#0e7490] dark:text-primary underline">maedot-consultant.vercel.app</a>)</p>
+            <p>3. <strong className="text-slate-900 dark:text-white">Yzezun Delivery System</strong> — Real-time food delivery tracking (<a href="https://yzezun.vercel.app" target="_blank" rel="noreferrer" className="text-[#0e7490] dark:text-primary underline">yzezun.vercel.app</a>)</p>
+            <p>4. <strong className="text-slate-900 dark:text-white">EasyRentX</strong> — Vehicle rental & booking system (<a href="https://easy-rent-h.vercel.app" target="_blank" rel="noreferrer" className="text-[#0e7490] dark:text-primary underline">easy-rent-h.vercel.app</a>)</p>
+            <p>5. <strong className="text-slate-900 dark:text-white">HeniChat</strong> — Real-time chat with Next.js & Firebase (<a href="https://heni-chat-h.vercel.app" target="_blank" rel="noreferrer" className="text-[#0e7490] dark:text-primary underline">heni-chat-h.vercel.app</a>)</p>
+            <p>6. <strong className="text-slate-900 dark:text-white">Lena Garment Store</strong> — Luxury e-commerce store with Stripe (<a href="https://lena-luxe-wear.vercel.app" target="_blank" rel="noreferrer" className="text-[#0e7490] dark:text-primary underline">lena-luxe-wear.vercel.app</a>)</p>
             <p className="text-text-muted text-[11px] mt-1">Scroll down to view all 7 live project showcase cards.</p>
           </div>
         );
@@ -125,10 +125,10 @@ export function Terminal() {
       case "hire":
         output = (
           <div className="text-xs space-y-1">
-            <p className="text-[#00a86b] dark:text-[#00f5a0] font-semibold">Status: Available for Full-Time Roles & Consulting</p>
-            <p className="text-slate-600 dark:text-text-secondary">Email: <a href={`mailto:${personalInfo.email}`} className="text-[#0099bb] dark:text-[#00d4ff] underline">{personalInfo.email}</a></p>
-            <p className="text-slate-600 dark:text-text-secondary">Phone: <a href={`tel:${personalInfo.phoneRaw}`} className="text-[#00a86b] dark:text-[#00f5a0] underline">{personalInfo.phone}</a></p>
-            <p className="text-slate-600 dark:text-text-secondary">Telegram: <a href={personalInfo.telegram} target="_blank" rel="noreferrer" className="text-[#0099bb] dark:text-[#00d4ff] underline">{personalInfo.telegramHandle}</a></p>
+            <p className="text-emerald-700 dark:text-accent-emerald font-semibold">Status: Available for Full-Time Roles & Consulting</p>
+            <p className="text-slate-600 dark:text-text-secondary">Email: <a href={`mailto:${personalInfo.email}`} className="text-[#0e7490] dark:text-primary underline">{personalInfo.email}</a></p>
+            <p className="text-slate-600 dark:text-text-secondary">Phone: <a href={`tel:${personalInfo.phoneRaw}`} className="text-emerald-700 dark:text-accent-emerald underline">{personalInfo.phone}</a></p>
+            <p className="text-slate-600 dark:text-text-secondary">Telegram: <a href={personalInfo.telegram} target="_blank" rel="noreferrer" className="text-[#0e7490] dark:text-primary underline">{personalInfo.telegramHandle}</a></p>
             <p className="text-slate-600 dark:text-text-secondary">GitHub: <a href={personalInfo.github} target="_blank" rel="noreferrer" className="text-slate-900 dark:text-white underline">{personalInfo.github}</a></p>
             <p className="text-slate-600 dark:text-text-secondary">LinkedIn: <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="text-slate-900 dark:text-white underline">{personalInfo.linkedin}</a></p>
           </div>
@@ -142,7 +142,7 @@ export function Terminal() {
       default:
         output = (
           <p className="text-xs text-red-500 dark:text-red-400">
-            command not found: {cleanCmd}. Type <span className="text-[#00a86b] dark:text-[#00f5a0] underline cursor-pointer" onClick={() => executeCommand("help")}>help</span> to see valid commands.
+            command not found: {cleanCmd}. Type <span className="text-emerald-700 dark:text-accent-emerald underline cursor-pointer" onClick={() => executeCommand("help")}>help</span> to see valid commands.
           </p>
         );
         break;
@@ -168,19 +168,19 @@ export function Terminal() {
   };
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#0d0d1f]/90 border border-slate-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col font-mono text-sm max-w-full transition-colors duration-300">
+    <div className="rounded-2xl bg-white dark:bg-[#0f172a]/90 border border-slate-200 dark:border-white/10 overflow-hidden shadow-2xl flex flex-col font-mono text-sm max-w-full transition-colors duration-300">
       {/* Terminal Title Bar */}
       <div className="px-4 py-3 bg-slate-100/90 dark:bg-black/40 border-b border-slate-200 dark:border-white/10 flex items-center justify-between transition-colors duration-300">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-400 transition-colors cursor-pointer" />
           <div className="w-3 h-3 rounded-full bg-amber-500/80 hover:bg-amber-400 transition-colors cursor-pointer" />
-          <div className="w-3 h-3 rounded-full bg-[#00f5a0]/80 hover:bg-[#00f5a0] transition-colors cursor-pointer" />
+          <div className="w-3 h-3 rounded-full bg-accent-emerald/80 hover:bg-accent-emerald transition-colors cursor-pointer" />
           <span className="text-xs text-slate-500 dark:text-text-muted ml-2 font-mono flex items-center gap-1.5">
-            <TerminalIcon size={12} className="text-[#00a86b] dark:text-[#00f5a0]" />
+            <TerminalIcon size={12} className="text-emerald-700 dark:text-accent-emerald" />
             henock@terminal: ~ (zsh)
           </span>
         </div>
-        <div className="hidden sm:flex items-center gap-1 text-[11px] text-[#00a86b] dark:text-[#00f5a0]/70 font-semibold">
+        <div className="hidden sm:flex items-center gap-1 text-[11px] text-emerald-700 dark:text-accent-emerald/70 font-semibold">
           <Sparkles size={11} />
           <span>Interactive CLI</span>
         </div>
@@ -189,14 +189,14 @@ export function Terminal() {
       {/* Terminal Output Body */}
       <div 
         ref={terminalBodyRef}
-        className="p-4 sm:p-5 h-64 overflow-y-auto space-y-3 bg-slate-50/95 dark:bg-[#050510]/80 select-text transition-colors duration-300"
+        className="p-4 sm:p-5 h-64 overflow-y-auto space-y-3 bg-slate-50/95 dark:bg-[#050816]/80 select-text transition-colors duration-300"
         onClick={() => inputRef.current?.focus()}
       >
         {history.map((item, index) => (
           <div key={index} className="space-y-1">
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-[#00a86b] dark:text-[#00f5a0]">➜</span>
-              <span className="text-[#0099bb] dark:text-[#00d4ff]">~</span>
+              <span className="text-emerald-700 dark:text-accent-emerald">➜</span>
+              <span className="text-[#0e7490] dark:text-primary">~</span>
               <span className="text-slate-900 dark:text-white font-medium">{item.command}</span>
             </div>
             {item.output && <div className="pl-4">{item.output}</div>}
@@ -212,7 +212,7 @@ export function Terminal() {
             key={cmd}
             type="button"
             onClick={() => handleChipClick(cmd)}
-            className="text-[11px] px-2.5 py-0.5 rounded-md bg-white dark:bg-white/5 hover:bg-emerald-50 dark:hover:bg-[#00f5a0]/15 hover:text-[#00a86b] dark:hover:text-[#00f5a0] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-text-secondary transition-colors shadow-sm dark:shadow-none cursor-pointer"
+            className="text-[11px] px-2.5 py-0.5 rounded-md bg-white dark:bg-white/5 hover:bg-emerald-50 dark:hover:bg-accent-emerald/15 hover:text-emerald-700 dark:hover:text-accent-emerald border border-slate-200 dark:border-white/10 text-slate-600 dark:text-text-secondary transition-colors shadow-sm dark:shadow-none cursor-pointer"
           >
             {cmd}
           </button>
@@ -221,8 +221,8 @@ export function Terminal() {
 
       {/* Terminal Input Bar */}
       <form onSubmit={handleSubmit} className="px-4 py-3 bg-white dark:bg-black/60 border-t border-slate-200 dark:border-white/10 flex items-center gap-2 transition-colors duration-300">
-        <span className="text-[#00a86b] dark:text-[#00f5a0] text-sm font-bold">➜</span>
-        <span className="text-[#0099bb] dark:text-[#00d4ff] text-xs font-semibold">~</span>
+        <span className="text-emerald-700 dark:text-accent-emerald text-sm font-bold">➜</span>
+        <span className="text-[#0e7490] dark:text-primary text-xs font-semibold">~</span>
         <input
           ref={inputRef}
           type="text"
@@ -234,7 +234,7 @@ export function Terminal() {
         />
         <button
           type="submit"
-          className="text-slate-400 hover:text-[#00a86b] dark:text-text-muted dark:hover:text-[#00f5a0] transition-colors p-1 cursor-pointer"
+          className="text-slate-400 hover:text-emerald-700 dark:text-text-muted dark:hover:text-accent-emerald transition-colors p-1 cursor-pointer"
           aria-label="Send command"
         >
           <CornerDownLeft size={14} />

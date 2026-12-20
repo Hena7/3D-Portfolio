@@ -23,10 +23,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Read saved preference, fall back to system preference
-    const saved = localStorage.getItem("theme") as Theme | null;
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial: Theme = saved ?? (systemDark ? "dark" : "light");
+    const initial: Theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
     setTheme(initial);
     applyTheme(initial);
     setMounted(true);

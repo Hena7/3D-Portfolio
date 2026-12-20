@@ -8,9 +8,9 @@ import { useReducedMotion } from "framer-motion";
 import * as T from "three";
 
 type XYZ = [number, number, number];
-const cyan = "#27e6ff",
-  mint = "#37ffb7",
-  violet = "#9c84ff";
+const cyan = "#22d3ee",
+  mint = "#34d399",
+  violet = "#a78bfa";
 
 function Block({
   at,
@@ -42,7 +42,7 @@ function Ring({
   return (
     <mesh>
       <torusGeometry args={[r, thickness, 8, 64]} />
-      <meshBasicMaterial color={color} />
+      <meshBasicMaterial color={color} toneMapped={false} />
     </mesh>
   );
 }
@@ -232,7 +232,7 @@ function Tower() {
         radius={0.012}
       />
       <group ref={fans}>
-        {[cyan, violet, mint].map((color, i) => (
+        {[cyan, violet, "#8b5cf6"].map((color, i) => (
           <group key={color} position={[0, 0.54 - i * 0.54, 0.762]}>
             <Ring r={0.237} color={color} thickness={0.026} />
             <Ring r={0.077} color={color} thickness={0.012} />
@@ -253,7 +253,7 @@ function Tower() {
       </group>
       <mesh position={[0.472, 0, 0]}>
         <boxGeometry args={[0.01, 1.64, 0.026]} />
-        <meshBasicMaterial color={cyan} />
+        <meshBasicMaterial color={cyan} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -285,7 +285,7 @@ function Keyboard() {
             space
               ? cyan
               : col === 13
-                ? mint
+                ? violet
                 : col === 0
                   ? violet
                   : row === 0
@@ -306,7 +306,7 @@ function Keyboard() {
       </instancedMesh>
       <mesh position={[0, 0, 0.432]}>
         <boxGeometry args={[2.2, 0.023, 0.01]} />
-        <meshBasicMaterial color={cyan} />
+        <meshBasicMaterial color={cyan} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -338,7 +338,9 @@ export function FloatingWorkspace({
   });
   return (
     <group scale={Math.min(width / 8.25, height / 6.25)}>
-      <ambientLight intensity={1.2} />
+      <ambientLight intensity={1.05} />
+      <pointLight position={[2.6, 1.1, 1.35]} color="#8b5cf6" intensity={9} distance={5} />
+      <pointLight position={[-2.9, 1.35, 1]} color={cyan} intensity={4} distance={4} />
       <directionalLight position={[2, 6, 4]} intensity={2.1} />
       <group ref={group} rotation={[0.32, -0.34, 0]} position={[0, -0.92, 0]}>
         <Block at={[0, -0.19, 0]} size={[6.35, 0.37, 3.12]} radius={0.16} />
@@ -353,7 +355,7 @@ export function FloatingWorkspace({
           position={[0, -0.23, 0]}
           radius={0.027}
         >
-          <meshBasicMaterial color={cyan} />
+          <meshBasicMaterial color={cyan} toneMapped={false} />
         </RoundedBox>
         <Monitor project={project} terminal={terminal} toggle={toggle} />
         <Monitor side />
@@ -398,7 +400,7 @@ export function FloatingWorkspace({
           ))}
           <mesh>
             <sphereGeometry args={[0.102]} />
-            <meshBasicMaterial color={cyan} />
+            <meshBasicMaterial color={cyan} toneMapped={false} />
           </mesh>
         </group>
         <pointLight

@@ -62,8 +62,8 @@ export function TelemetryHUD() {
       <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 bg-white/85 dark:bg-surface/85 glass px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-slate-200/80 dark:border-white/10 backdrop-blur-md shadow-card transition-colors duration-300">
         <div className="flex items-center gap-1.5 sm:gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f5a0] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00a86b] dark:bg-[#00f5a0]" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-emerald opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-700 dark:bg-accent-emerald" />
           </span>
           <span className="font-semibold text-slate-900 dark:text-white tracking-wider hidden sm:inline">SYS: ONLINE</span>
         </div>
@@ -71,15 +71,15 @@ export function TelemetryHUD() {
         <span className="text-slate-300 dark:text-white/20 hidden sm:inline">|</span>
 
         <div className="flex items-center gap-1.5 text-text-secondary">
-          <Compass size={11} className="text-[#0099bb] dark:text-[#00d4ff]" />
+          <Compass size={11} className="text-[#0e7490] dark:text-primary" />
           <span className="hidden md:inline">ADDIS ABABA</span>
-          <span className="text-slate-800 dark:text-white/80 font-mono">{time || "12:00:00"} <span className="text-[9px] text-[#0099bb] dark:text-[#00d4ff]">EAT</span></span>
+          <span className="text-slate-800 dark:text-white/80 font-mono">{time || "12:00:00"} <span className="text-[9px] text-[#0e7490] dark:text-primary">EAT</span></span>
         </div>
 
         <span className="text-slate-300 dark:text-white/20 hidden lg:inline">|</span>
 
         <div className="hidden lg:flex items-center gap-1.5 text-text-secondary">
-          <Activity size={12} className="text-[#d97706] dark:text-[#ffb800]" />
+          <Activity size={12} className="text-violet-700 dark:text-violet-300" />
           <span>PING: <strong className="text-slate-900 dark:text-white font-mono">{latency}ms</strong></span>
         </div>
       </div>
@@ -89,7 +89,7 @@ export function TelemetryHUD() {
         <button
           onClick={handleToggleSound}
           onMouseEnter={() => sound.playHover()}
-          className="bg-white/85 dark:bg-surface/85 glass px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-slate-200/80 dark:border-white/10 hover:border-[#00a86b]/50 dark:hover:border-[#00f5a0]/40 text-text-secondary hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer group shadow-card"
+          className="bg-white/85 dark:bg-surface/85 glass px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-slate-200/80 dark:border-white/10 hover:border-emerald-700/50 dark:hover:border-accent-emerald/40 text-text-secondary hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer group shadow-card"
           title={muted ? "Unmute audio interactions" : "Mute audio interactions"}
         >
           {muted ? (
@@ -99,13 +99,13 @@ export function TelemetryHUD() {
             </>
           ) : (
             <>
-              <Volume2 size={12} className="text-[#00a86b] dark:text-[#00f5a0] animate-pulse" />
+              <Volume2 size={12} className="text-emerald-700 dark:text-accent-emerald animate-pulse" />
               <div className="flex items-end gap-0.5 h-2.5 sm:h-3">
-                <span className="w-0.5 h-1 sm:h-1.5 bg-[#00a86b] dark:bg-[#00f5a0] animate-[pulse_0.8s_ease-in-out_infinite]" />
-                <span className="w-0.5 h-2.5 sm:h-3 bg-[#0099bb] dark:bg-[#00d4ff] animate-[pulse_1.1s_ease-in-out_infinite]" />
-                <span className="w-0.5 h-1.5 sm:h-2 bg-[#d97706] dark:bg-[#ffb800] animate-[pulse_0.9s_ease-in-out_infinite]" />
+                <span className="w-0.5 h-1 sm:h-1.5 bg-emerald-700 dark:bg-accent-emerald animate-[pulse_0.8s_ease-in-out_infinite]" />
+                <span className="w-0.5 h-2.5 sm:h-3 bg-[#0e7490] dark:bg-primary animate-[pulse_1.1s_ease-in-out_infinite]" />
+                <span className="w-0.5 h-1.5 sm:h-2 bg-violet-700 dark:bg-violet-300 animate-[pulse_0.9s_ease-in-out_infinite]" />
               </div>
-              <span className="hidden sm:inline text-[10px] uppercase tracking-wider text-[#00a86b] dark:text-[#00f5a0]">AUDIO: ON</span>
+              <span className="hidden sm:inline text-[10px] uppercase tracking-wider text-emerald-700 dark:text-accent-emerald">AUDIO: ON</span>
             </>
           )}
         </button>

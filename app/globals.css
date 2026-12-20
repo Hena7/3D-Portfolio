@@ -7,15 +7,17 @@
 /* ─── CSS Variables — Dark Mode (default) ───────────────────────────── */
 :root,
 .dark {
-  --color-bg: #050510;
-  --color-surface: #0d0d1f;
-  --color-surface-2: #13132a;
-  --color-border: #1e1e3f;
-  --color-primary: #00d4ff;
-  --color-primary-glow: rgba(0, 212, 255, 0.3);
+  --color-bg: #050816;
+  --color-surface: #0f172a;
+  --color-surface-2: #17223b;
+  --color-border: #263451;
+  color-scheme: dark;
+  --name-gradient: linear-gradient(115deg, #22d3ee 5%, #60a5fa 46%, #a78bfa 94%);
+  --color-primary: #22d3ee;
+  --color-primary-glow: rgba(34, 211, 238, 0.3);
   --color-accent-pink: #ff006e;
-  --color-accent-emerald: #00f5a0;
-  --color-accent-emerald-glow: rgba(0, 245, 160, 0.35);
+  --color-accent-emerald: #34d399;
+  --color-accent-emerald-glow: rgba(52, 211, 153, 0.25);
   --color-accent-amber: #ffb800;
   --color-text-primary: #f8fafc;
   --color-text-secondary: #cbd5e1;
@@ -31,7 +33,9 @@
   --color-surface: #ffffff;
   --color-surface-2: #f1f5f9;
   --color-border: #cbd5e1;
-  --color-primary: #0284c7;
+  color-scheme: light;
+  --name-gradient: linear-gradient(115deg, #0e7490, #1d4ed8 46%, #6d28d9);
+  --color-primary: #0e7490;
   --color-primary-glow: rgba(2, 132, 199, 0.25);
   --color-accent-pink: #e11d48;
   --color-accent-emerald: #059669;
@@ -105,7 +109,7 @@ body {
 /* ─── Glassmorphism Utilities ────────────────────────────────────────── */
 @layer components {
   .glass {
-    background: rgba(255,255,255,0.05);
+    background: rgba(15,23,42,0.78);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255,255,255,0.1);
   }
@@ -117,7 +121,7 @@ body {
   }
 
   .glass-strong {
-    background: rgba(255,255,255,0.1);
+    background: rgba(23,34,59,0.88);
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255,255,255,0.15);
   }
@@ -135,7 +139,7 @@ body {
 
   .neon-border {
     border-color: var(--color-primary);
-    box-shadow: 0 0 10px var(--color-primary-glow), inset 0 0 10px rgba(0, 212, 255, 0.05);
+    box-shadow: 0 0 10px var(--color-primary-glow), inset 0 0 10px rgba(34, 211, 238, 0.05);
   }
 
   .section-padding {
@@ -147,7 +151,7 @@ body {
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, #00f5a0 0%, #00d4ff 50%, #38bdf8 100%);
+    background: var(--name-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -168,11 +172,11 @@ body {
   .shimmer-text {
     background: linear-gradient(
       90deg,
-      #00f5a0 0%,
+      #22d3ee 0%,
       #ffffff 35%,
-      #00d4ff 50%,
+      #22d3ee 50%,
       #ffffff 65%,
-      #00f5a0 100%
+      #a78bfa 100%
     );
     background-size: 200% auto;
     -webkit-background-clip: text;
@@ -184,19 +188,18 @@ body {
   .btn-primary {
     @apply relative inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
            bg-primary text-black transition-all duration-300
-           hover:shadow-neon hover:scale-105 active:scale-95;
+           hover:bg-violet-700 hover:text-white hover:shadow-neon-violet hover:scale-105 active:scale-95;
   }
 
   .btn-outline {
     @apply relative inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
            border border-primary/40 text-primary transition-all duration-300
-           hover:bg-primary/10 hover:border-primary hover:shadow-neon active:scale-95;
+           hover:bg-violet-500/10 hover:border-violet-400 hover:shadow-neon-violet active:scale-95;
   }
 
-  .btn-emerald {
-    @apply relative inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
-           bg-[#00f5a0] text-black transition-all duration-300
-           hover:shadow-neon-emerald hover:scale-105 active:scale-95;
+  :is(button, a):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
   }
 
   .section-title {
@@ -214,8 +217,8 @@ body {
   inset: 0;
   z-index: 0;
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none;
   transition: background-image 0.4s ease;
@@ -231,13 +234,13 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 212, 255, 0.06) 0%, transparent 70%),
-              radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 245, 160, 0.05) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(34, 211, 238, 0.06) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
 }
 
 .light .grid-bg::after {
   background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 153, 187, 0.08) 0%, transparent 70%),
-              radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 168, 107, 0.06) 0%, transparent 70%);
+              radial-gradient(ellipse 60% 40% at 80% 100%, rgba(109, 40, 217, 0.06) 0%, transparent 70%);
 }
 
 /* ─── Particle Noise ─────────────────────────────────────────────────── */

@@ -13,7 +13,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function SpotlightCard({
   children,
-  spotlightColor = "rgba(0, 245, 160, 0.12)",
+  spotlightColor = "rgba(139, 92, 246, 0.12)",
   className,
   enableAudio = true,
   ...props
@@ -69,8 +69,8 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 rounded-2xl border border-transparent transition-opacity duration-300 z-10"
         style={{
           opacity,
-          borderColor: "rgba(0, 245, 160, 0.25)",
-          boxShadow: `inset 0 0 20px rgba(0, 212, 255, 0.05)`,
+          borderColor: "rgba(139, 92, 246, 0.25)",
+          boxShadow: `inset 0 0 20px rgba(34, 211, 238, 0.05)`,
         }}
         aria-hidden="true"
       />

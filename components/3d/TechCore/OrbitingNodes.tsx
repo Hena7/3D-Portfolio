@@ -71,13 +71,13 @@ function OrbitingNode({ orbitRadius, orbitSpeed, orbitTilt, phase, size, color, 
 export function OrbitingNodes() {
   const nodes = useMemo<NodeConfig[]>(() => [
     // Inner cyan nodes
-    { orbitRadius: 1.52, orbitSpeed: 0.65,  orbitTilt: new THREE.Euler(0, 0, 0),             phase: 0,              size: 0.09, color: "#00d4ff", emissive: "#00aaff" },
-    { orbitRadius: 1.52, orbitSpeed: 0.65,  orbitTilt: new THREE.Euler(0, 0, 0),             phase: Math.PI,        size: 0.09, color: "#00d4ff", emissive: "#00aaff" },
-    // Mid emerald nodes (different tilt)
-    { orbitRadius: 1.88, orbitSpeed: -0.40, orbitTilt: new THREE.Euler(Math.PI / 3, 0, 0.5), phase: Math.PI / 4,    size: 0.08, color: "#00f5a0", emissive: "#00bb77" },
-    { orbitRadius: 1.88, orbitSpeed: -0.40, orbitTilt: new THREE.Euler(Math.PI / 3, 0, 0.5), phase: Math.PI + Math.PI / 4, size: 0.08, color: "#00f5a0", emissive: "#00bb77" },
-    // Outer amber lone node
-    { orbitRadius: 2.32, orbitSpeed: 0.22,  orbitTilt: new THREE.Euler(-Math.PI / 5, 0, 0),  phase: Math.PI / 3,   size: 0.11, color: "#ffb800", emissive: "#ff8800" },
+    { orbitRadius: 1.52, orbitSpeed: 0.65,  orbitTilt: new THREE.Euler(0, 0, 0),             phase: 0,              size: 0.09, color: "#22d3ee", emissive: "#00aaff" },
+    { orbitRadius: 1.52, orbitSpeed: 0.65,  orbitTilt: new THREE.Euler(0, 0, 0),             phase: Math.PI,        size: 0.09, color: "#22d3ee", emissive: "#00aaff" },
+    // Mid violet nodes (different tilt)
+    { orbitRadius: 1.88, orbitSpeed: -0.40, orbitTilt: new THREE.Euler(Math.PI / 3, 0, 0.5), phase: Math.PI / 4,    size: 0.08, color: "#8b5cf6", emissive: "#6d28d9" },
+    { orbitRadius: 1.88, orbitSpeed: -0.40, orbitTilt: new THREE.Euler(Math.PI / 3, 0, 0.5), phase: Math.PI + Math.PI / 4, size: 0.08, color: "#8b5cf6", emissive: "#6d28d9" },
+    // Outer indigo node
+    { orbitRadius: 2.32, orbitSpeed: 0.22,  orbitTilt: new THREE.Euler(-Math.PI / 5, 0, 0),  phase: Math.PI / 3,   size: 0.11, color: "#818cf8", emissive: "#4f46e5" },
     // Inner fast node
     { orbitRadius: 1.18, orbitSpeed: 1.1,   orbitTilt: new THREE.Euler(Math.PI / 4, Math.PI / 6, 0), phase: 0,     size: 0.065, color: "#22d3ee", emissive: "#06b6d4" },
   ], []);

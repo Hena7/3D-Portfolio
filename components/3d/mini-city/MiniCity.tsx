@@ -52,7 +52,7 @@ export function MiniCity({ mouseX, mouseY }: MiniCityProps) {
             radius={2.0}
             tube={0.055}
             tilt={[Math.PI / 2, 0, 0]}
-            color="#00d4ff"
+            color="#22d3ee"
             emissive="#0099cc"
             speed={0.18}
           />
@@ -62,8 +62,8 @@ export function MiniCity({ mouseX, mouseY }: MiniCityProps) {
             radius={2.55}
             tube={0.03}
             tilt={[Math.PI / 2.3, 0, Math.PI / 5]}
-            color="#00f5a0"
-            emissive="#007744"
+            color="#8b5cf6"
+            emissive="#6d28d9"
             speed={-0.11}
           />
 
@@ -72,19 +72,19 @@ export function MiniCity({ mouseX, mouseY }: MiniCityProps) {
             radius={3.1}
             tube={0.012}
             tilt={[Math.PI / 2.1, 0, -Math.PI / 7]}
-            color="#ffb800"
-            emissive="#995500"
+            color="#818cf8"
+            emissive="#4f46e5"
             speed={0.07}
           />
 
           {/* ── Orbiting moons ── */}
-          <OrbitingMoon radius={1.75} size={0.13} speed={0.7} offset={0} color="#00d4ff" tiltY={0.4} />
-          <OrbitingMoon radius={2.2} size={0.09} speed={-0.45} offset={2.1} color="#00f5a0" tiltY={-0.6} />
-          <OrbitingMoon radius={1.5} size={0.07} speed={1.1} offset={4.2} color="#ffb800" tiltY={0.9} />
+          <OrbitingMoon radius={1.75} size={0.13} speed={0.7} offset={0} color="#22d3ee" tiltY={0.4} />
+          <OrbitingMoon radius={2.2} size={0.09} speed={-0.45} offset={2.1} color="#8b5cf6" tiltY={-0.6} />
+          <OrbitingMoon radius={1.5} size={0.07} speed={1.1} offset={4.2} color="#818cf8" tiltY={0.9} />
 
           {/* ── Planet glow lights ── */}
-          <pointLight position={[0, 0, 0]} color="#00d4ff" intensity={3.0} distance={8} decay={2} />
-          <pointLight position={[1.5, 1.5, 0]} color="#00f5a0" intensity={1.5} distance={6} decay={2} />
+          <pointLight position={[0, 0, 0]} color="#22d3ee" intensity={3.0} distance={8} decay={2} />
+          <pointLight position={[1.5, 1.5, 0]} color="#8b5cf6" intensity={1.5} distance={6} decay={2} />
         </group>
       </Float>
     </>
@@ -112,12 +112,12 @@ function Planet() {
 
     // Continent-like patches
     const patches = [
-      { x: 80, y: 60, rx: 60, ry: 40, color: "rgba(0,212,255,0.15)" },
-      { x: 200, y: 90, rx: 80, ry: 50, color: "rgba(0,245,160,0.12)" },
-      { x: 350, y: 70, rx: 50, ry: 35, color: "rgba(0,212,255,0.1)" },
-      { x: 140, y: 170, rx: 70, ry: 45, color: "rgba(0,245,160,0.13)" },
-      { x: 390, y: 180, rx: 55, ry: 40, color: "rgba(255,184,0,0.08)" },
-      { x: 260, y: 150, rx: 90, ry: 55, color: "rgba(0,212,255,0.1)" },
+      { x: 80, y: 60, rx: 60, ry: 40, color: "rgba(34,211,238,0.15)" },
+      { x: 200, y: 90, rx: 80, ry: 50, color: "rgba(139,92,246,0.12)" },
+      { x: 350, y: 70, rx: 50, ry: 35, color: "rgba(34,211,238,0.1)" },
+      { x: 140, y: 170, rx: 70, ry: 45, color: "rgba(139,92,246,0.13)" },
+      { x: 390, y: 180, rx: 55, ry: 40, color: "rgba(129,140,248,0.08)" },
+      { x: 260, y: 150, rx: 90, ry: 55, color: "rgba(34,211,238,0.1)" },
     ];
 
     patches.forEach(({ x, y, rx, ry, color }) => {
@@ -128,7 +128,7 @@ function Planet() {
     });
 
     // Latitude grid lines
-    ctx.strokeStyle = "rgba(0,212,255,0.12)";
+    ctx.strokeStyle = "rgba(34,211,238,0.12)";
     ctx.lineWidth = 0.8;
     for (let i = 0; i < 8; i++) {
       const y = (i / 8) * H;
@@ -177,7 +177,7 @@ function Planet() {
         <meshStandardMaterial
           map={surfaceTexture}
           color="#0a1a3a"
-          emissive="#00d4ff"
+          emissive="#22d3ee"
           emissiveIntensity={0.35}
           roughness={0.7}
           metalness={0.3}
@@ -188,7 +188,7 @@ function Planet() {
       <mesh ref={glowRef}>
         <sphereGeometry args={[1.35, 32, 32]} />
         <meshStandardMaterial
-          color="#00d4ff"
+          color="#22d3ee"
           emissive="#00aaff"
           emissiveIntensity={1.2}
           transparent
@@ -202,7 +202,7 @@ function Planet() {
       <mesh ref={wireRef}>
         <icosahedronGeometry args={[1.22, 2]} />
         <meshBasicMaterial
-          color="#00d4ff"
+          color="#22d3ee"
           wireframe
           transparent
           opacity={0.08}

@@ -98,10 +98,10 @@ export function CustomCursor() {
           opacity: isHidden ? 0 : 1,
           transform: "translate(-50%, -50%)",
           scale: isPointer ? "1.8" : isClicking ? "0.8" : "1",
-          borderColor: isPointer ? "#00f5a0" : undefined,
+          borderColor: isPointer ? "#34d399" : undefined,
           boxShadow: isPointer
-            ? "0 0 14px rgba(0,245,160,0.6)"
-            : "0 0 8px rgba(0,212,255,0.3)",
+            ? "0 0 14px rgba(139,92,246,0.6)"
+            : "0 0 8px rgba(34,211,238,0.3)",
           transition: "scale 0.2s ease, border-color 0.2s ease, opacity 0.2s",
         }}
         aria-hidden="true"

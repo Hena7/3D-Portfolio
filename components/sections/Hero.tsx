@@ -64,7 +64,7 @@ export function Hero() {
     else setTerminal((value) => !value);
   }
   const control =
-    "inline-flex items-center justify-center gap-2 min-h-10 px-3 rounded-lg border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/10";
+    "inline-flex items-center justify-center gap-2 min-h-10 px-3 rounded-lg border border-cyan-500/40 text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/10";
 
   const scrollToProjects = () => {
     sound.playClick();
@@ -99,7 +99,7 @@ export function Hero() {
                   onMouseEnter={() => sound.playHover()}
                   className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium transition-all whitespace-nowrap ${
                     sceneMode === mode.id
-                      ? "bg-[#00f5a0] text-black shadow-neon-emerald font-semibold"
+                      ? "bg-primary text-black shadow-neon font-semibold"
                       : "text-slate-600 dark:text-text-secondary hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
                   }`}
                 >
@@ -214,7 +214,7 @@ export function Hero() {
             {/* Typing Role */}
             <motion.div
               variants={itemVariants}
-              className="font-mono text-lg sm:text-2xl font-bold text-[#0077aa] dark:text-[#00d4ff] mb-4 sm:mb-6 min-h-[2rem]"
+              className="font-mono text-lg sm:text-2xl font-bold text-[#0077aa] dark:text-primary mb-4 sm:mb-6 min-h-[2rem]"
             >
               <TypeAnimation
                 sequence={[
@@ -232,7 +232,7 @@ export function Hero() {
                 wrapper="span"
                 speed={50}
                 repeat={Infinity}
-                className="border-r-2 border-[#00a86b] dark:border-[#00f5a0] pr-1"
+                className="border-r-2 border-cyan-700 dark:border-primary pr-1"
               />
             </motion.div>
 
@@ -253,7 +253,7 @@ export function Hero() {
                 onClick={scrollToProjects}
                 onMouseEnter={() => sound.playHover()}
                 id="hero-view-projects"
-                className="btn-emerald text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 font-bold justify-center"
+                className="btn-primary text-sm sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 font-bold justify-center"
               >
                 View Projects
               </button>
@@ -281,7 +281,7 @@ export function Hero() {
                   aria-label={label}
                   onMouseEnter={() => sound.playHover()}
                   onClick={() => sound.playClick()}
-                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white dark:bg-white/5 rounded-xl flex items-center justify-center text-slate-800 dark:text-slate-200 hover:text-[#00a86b] dark:hover:text-[#00f5a0] border border-slate-300 dark:border-white/10 hover:border-[#00a86b] dark:hover:border-[#00f5a0] transition-all duration-200 hover:shadow-md hover:scale-110 shadow-sm dark:shadow-none"
+                  className="w-10 h-10 sm:w-11 sm:h-11 bg-white dark:bg-white/5 rounded-xl flex items-center justify-center text-slate-800 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-primary border border-slate-300 dark:border-white/10 hover:border-cyan-700 dark:hover:border-primary transition-all duration-200 hover:shadow-md hover:scale-110 shadow-sm dark:shadow-none"
                 >
                   <Icon size={18} strokeWidth={2.3} />
                 </a>
@@ -301,14 +301,14 @@ export function Hero() {
         transition={{ delay: 2, duration: 1 }}
         className="hidden lg:flex absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-text-muted"
       >
-        <span className="text-xs tracking-widest uppercase font-mono text-[#00f5a0]/80">
+        <span className="text-xs tracking-widest uppercase font-mono text-cyan-800 dark:text-primary/80">
           Scroll
         </span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ArrowDown size={16} className="text-[#00f5a0]" />
+          <ArrowDown size={16} className="text-cyan-800 dark:text-primary" />
         </motion.div>
       </motion.div>
     </section>

@@ -26,7 +26,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="section-padding container-max relative overflow-hidden pb-28 sm:pb-32">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00f5a0]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* ── Left side: Text & Info ── */}
@@ -36,7 +36,7 @@ export function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <span className="font-mono text-[#00a86b] dark:text-[#00f5a0] text-sm tracking-widest uppercase mb-4 block">
+          <span className="font-mono text-cyan-700 dark:text-primary text-sm tracking-widest uppercase mb-4 block">
             04. What's Next?
           </span>
           <h2 className="section-title mb-6">
@@ -50,17 +50,17 @@ export function Contact() {
           <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Email */}
             <div 
-              className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 shadow-sm dark:shadow-none hover:border-[#00a86b] dark:hover:border-[#00f5a0] transition-all duration-300 group cursor-pointer"
+              className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 shadow-sm dark:shadow-none hover:border-cyan-700 dark:hover:border-primary transition-all duration-300 group cursor-pointer"
               onMouseEnter={() => sound.playHover()}
             >
-              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#0284c7] dark:text-[#00d4ff] group-hover:scale-110 transition-transform">
+              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#0284c7] dark:text-primary group-hover:scale-110 transition-transform">
                 <Mail size={19} strokeWidth={2.3} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider font-bold">Email</p>
                 <a 
                   href={`mailto:${personalInfo.email}`} 
-                  className="text-xs sm:text-sm text-slate-950 dark:text-white font-bold hover:text-[#00a86b] dark:hover:text-[#00f5a0] transition-colors truncate block"
+                  className="text-xs sm:text-sm text-slate-950 dark:text-white font-bold hover:text-cyan-700 dark:hover:text-primary transition-colors truncate block"
                   title={personalInfo.email}
                 >
                   {personalInfo.email}
@@ -70,17 +70,17 @@ export function Contact() {
 
             {/* Phone */}
             <div 
-              className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 shadow-sm dark:shadow-none hover:border-[#00a86b] dark:hover:border-[#00f5a0] transition-all duration-300 group cursor-pointer"
+              className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 shadow-sm dark:shadow-none hover:border-cyan-700 dark:hover:border-primary transition-all duration-300 group cursor-pointer"
               onMouseEnter={() => sound.playHover()}
             >
-              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#008855] dark:text-[#00f5a0] group-hover:scale-110 transition-transform">
+              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-cyan-800 dark:text-primary group-hover:scale-110 transition-transform">
                 <Phone size={19} strokeWidth={2.3} />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider font-bold">Phone</p>
                 <a 
                   href={`tel:${personalInfo.phoneRaw}`} 
-                  className="text-xs sm:text-sm text-slate-950 dark:text-white font-bold hover:text-[#00a86b] dark:hover:text-[#00f5a0] transition-colors truncate block"
+                  className="text-xs sm:text-sm text-slate-950 dark:text-white font-bold hover:text-cyan-700 dark:hover:text-primary transition-colors truncate block"
                 >
                   {personalInfo.phone}
                 </a>
@@ -89,10 +89,10 @@ export function Contact() {
 
             {/* Telegram */}
             <div 
-              className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 shadow-sm dark:shadow-none hover:border-[#00a86b] dark:hover:border-[#00f5a0] transition-all duration-300 group cursor-pointer"
+              className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 shadow-sm dark:shadow-none hover:border-cyan-700 dark:hover:border-primary transition-all duration-300 group cursor-pointer"
               onMouseEnter={() => sound.playHover()}
             >
-              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#0284c7] dark:text-[#00d4ff] group-hover:scale-110 transition-transform">
+              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#0284c7] dark:text-primary group-hover:scale-110 transition-transform">
                 <Send size={19} strokeWidth={2.3} />
               </div>
               <div className="min-w-0 flex-1">
@@ -101,7 +101,7 @@ export function Contact() {
                   href={personalInfo.telegram} 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="text-xs sm:text-sm text-slate-950 dark:text-white font-bold hover:text-[#00a86b] dark:hover:text-[#00f5a0] transition-colors truncate block"
+                  className="text-xs sm:text-sm text-slate-950 dark:text-white font-bold hover:text-cyan-700 dark:hover:text-primary transition-colors truncate block"
                 >
                   {personalInfo.telegramHandle}
                 </a>
@@ -113,7 +113,7 @@ export function Contact() {
               className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 shadow-sm dark:shadow-none group"
               onMouseEnter={() => sound.playHover()}
             >
-              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-[#d97706] dark:text-[#ffb800] group-hover:scale-110 transition-transform">
+              <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center text-violet-700 dark:text-violet-300 group-hover:scale-110 transition-transform">
                 <MapPin size={19} strokeWidth={2.3} />
               </div>
               <div className="min-w-0 flex-1">
@@ -133,7 +133,7 @@ export function Contact() {
               target="_blank"
               rel="noreferrer"
               onMouseEnter={() => sound.playHover()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:text-[#00a86b] dark:hover:text-[#00f5a0] hover:border-[#00a86b] transition-all shadow-sm dark:shadow-none hover:scale-105"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-primary hover:border-cyan-700 transition-all shadow-sm dark:shadow-none hover:scale-105"
             >
               <Github size={15} strokeWidth={2.3} />
               <span>GitHub</span>
@@ -143,7 +143,7 @@ export function Contact() {
               target="_blank"
               rel="noreferrer"
               onMouseEnter={() => sound.playHover()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#00d4ff] hover:border-[#0284c7] transition-all shadow-sm dark:shadow-none hover:scale-105"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-primary hover:border-[#0284c7] transition-all shadow-sm dark:shadow-none hover:scale-105"
             >
               <Linkedin size={15} strokeWidth={2.3} />
               <span>LinkedIn</span>
@@ -153,7 +153,7 @@ export function Contact() {
               target="_blank"
               rel="noreferrer"
               onMouseEnter={() => sound.playHover()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#00d4ff] hover:border-[#0284c7] transition-all shadow-sm dark:shadow-none hover:scale-105"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-primary hover:border-[#0284c7] transition-all shadow-sm dark:shadow-none hover:scale-105"
             >
               <Send size={15} strokeWidth={2.3} />
               <span>Telegram</span>
@@ -173,11 +173,11 @@ export function Contact() {
             className="bg-white/90 dark:glass-strong rounded-2xl sm:rounded-[2rem] p-5 sm:p-8 md:p-10 border border-slate-200 dark:border-white/10 shadow-card relative overflow-hidden transition-colors duration-300"
           >
             {/* Background glow specific to form */}
-            <div className="absolute -top-40 -right-40 w-80 h-80 bg-[#00f5a0]/10 rounded-full blur-[80px]" />
+            <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-[80px]" />
 
             <h3 className="text-xl sm:text-2xl font-display font-semibold mb-6 sm:mb-8 text-slate-900 dark:text-white relative z-10 flex items-center gap-3">
               Transmit Message
-              <span className="w-2 h-2 rounded-full bg-[#00a86b] dark:bg-[#00f5a0] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-700 dark:bg-accent-emerald animate-pulse" />
             </h3>
 
             <div className="space-y-4 sm:space-y-6 relative z-10">
@@ -191,7 +191,7 @@ export function Contact() {
                     id="name"
                     required
                     onFocus={() => sound.playTerminalKey()}
-                    className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-[#00a86b]/60 dark:focus:border-[#00f5a0]/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(0,168,107,0.15)] dark:focus:shadow-[0_0_15px_rgba(0,245,160,0.15)] text-sm font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-cyan-700/60 dark:focus:border-primary/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(14,116,144,0.15)] dark:focus:shadow-[0_0_15px_rgba(139,92,246,0.15)] text-sm font-mono"
                     placeholder="Alex Mercer"
                   />
                 </div>
@@ -204,7 +204,7 @@ export function Contact() {
                     id="email"
                     required
                     onFocus={() => sound.playTerminalKey()}
-                    className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-[#00a86b]/60 dark:focus:border-[#00f5a0]/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(0,168,107,0.15)] dark:focus:shadow-[0_0_15px_rgba(0,245,160,0.15)] text-sm font-mono"
+                    className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-cyan-700/60 dark:focus:border-primary/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(14,116,144,0.15)] dark:focus:shadow-[0_0_15px_rgba(139,92,246,0.15)] text-sm font-mono"
                     placeholder="alex@enterprise.com"
                   />
                 </div>
@@ -219,7 +219,7 @@ export function Contact() {
                   id="subject"
                   required
                   onFocus={() => sound.playTerminalKey()}
-                  className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-[#00a86b]/60 dark:focus:border-[#00f5a0]/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(0,168,107,0.15)] dark:focus:shadow-[0_0_15px_rgba(0,245,160,0.15)] text-sm font-mono"
+                  className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-cyan-700/60 dark:focus:border-primary/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(14,116,144,0.15)] dark:focus:shadow-[0_0_15px_rgba(139,92,246,0.15)] text-sm font-mono"
                   placeholder="Project Architecture / Full-Time Inquiry"
                 />
               </div>
@@ -233,7 +233,7 @@ export function Contact() {
                   required
                   rows={5}
                   onFocus={() => sound.playTerminalKey()}
-                  className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-[#00a86b]/60 dark:focus:border-[#00f5a0]/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(0,168,107,0.15)] dark:focus:shadow-[0_0_15px_rgba(0,245,160,0.15)] resize-none text-sm font-mono"
+                  className="w-full bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder-text-muted transition-all focus:border-cyan-700/60 dark:focus:border-primary/60 focus:bg-white dark:focus:bg-black/60 focus:shadow-[0_0_15px_rgba(14,116,144,0.15)] dark:focus:shadow-[0_0_15px_rgba(139,92,246,0.15)] resize-none text-sm font-mono"
                   placeholder="Tell me about your system requirements and goals..."
                 />
               </div>
@@ -245,8 +245,8 @@ export function Contact() {
                 className={cn(
                   "w-full py-4 rounded-xl font-bold text-base transition-all duration-300 flex items-center justify-center gap-2 font-mono tracking-wider",
                   formState === "success" 
-                    ? "bg-[#00f5a0]/20 text-[#00f5a0] border border-[#00f5a0]/50" 
-                    : "btn-emerald"
+                    ? "bg-emerald-500/15 text-emerald-800 dark:text-accent-emerald border border-emerald-500/50"
+                    : "btn-primary"
                 )}
               >
                 {formState === "idle" && (
@@ -261,7 +261,7 @@ export function Contact() {
                 {formState === "success" && (
                   <>
                     MESSAGE TRANSMITTED
-                    <CheckCircle2 size={20} className="text-[#00f5a0]" />
+                    <CheckCircle2 size={20} />
                   </>
                 )}
               </button>

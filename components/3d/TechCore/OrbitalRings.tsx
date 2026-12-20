@@ -57,32 +57,32 @@ export function OrbitalRings() {
         rotationAxis="y"
         speed={0.28}
         tilt={[0, 0, 0]}
-        color="#00d4ff"
+        color="#22d3ee"
         emissive="#00aaff"
         opacity={0.85}
       />
 
-      {/* ── Ring 2 — Tilted Cyber Emerald ── */}
+      {/* ── Ring 2 — Tilted Violet ── */}
       <Ring
         radius={1.9}
         tube={0.016}
         rotationAxis="x"
         speed={-0.18}
         tilt={[Math.PI / 3, 0, Math.PI / 6]}
-        color="#00f5a0"
-        emissive="#00bb77"
+        color="#8b5cf6"
+        emissive="#6d28d9"
         opacity={0.8}
       />
 
-      {/* ── Ring 3 — Inner angled Solar Amber ── */}
+      {/* ── Ring 3 — Inner angled Indigo ── */}
       <Ring
         radius={1.22}
         tube={0.018}
         rotationAxis="z"
         speed={0.42}
         tilt={[Math.PI / 4, Math.PI / 6, 0]}
-        color="#ffb800"
-        emissive="#ff9900"
+        color="#818cf8"
+        emissive="#a78bfa"
         opacity={0.7}
       />
 
@@ -93,8 +93,8 @@ export function OrbitalRings() {
         rotationAxis="y"
         speed={-0.08}
         tilt={[Math.PI / 12, 0, 0]}
-        color="#00d4ff"
-        emissive="#00d4ff"
+        color="#22d3ee"
+        emissive="#22d3ee"
         opacity={0.25}
       />
     </group>

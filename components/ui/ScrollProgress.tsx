@@ -21,8 +21,8 @@ export function ScrollProgress() {
       style={{
         scaleX,
         background:
-          "linear-gradient(90deg, #00f5a0 0%, #00d4ff 50%, #ffb800 100%)",
-        boxShadow: "0 0 10px rgba(0,245,160,0.7)",
+          "linear-gradient(90deg, #22d3ee 0%, #60a5fa 50%, #8b5cf6 100%)",
+        boxShadow: "0 0 10px rgba(139,92,246,0.7)",
       }}
       aria-hidden="true"
     />

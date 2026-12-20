@@ -63,7 +63,7 @@ export function Navbar() {
             "w-full max-w-5xl px-4 sm:px-6 py-2.5 sm:py-3",
             scrolled
               ? "glass shadow-glass border border-slate-200/80 dark:border-white/10"
-              : "bg-white/70 dark:bg-[#0d0d1f]/60 backdrop-blur-md border border-slate-200/60 dark:border-white/10 sm:bg-transparent sm:border-transparent sm:backdrop-blur-none"
+              : "bg-white/70 dark:bg-surface/75 backdrop-blur-md border border-slate-200/60 dark:border-white/10 dark:shadow-[0_8px_30px_rgba(2,6,23,0.24)]"
           )}
         >
           {/* Logo */}
@@ -75,7 +75,7 @@ export function Navbar() {
             onMouseEnter={() => sound.playHover()}
             className="font-display font-bold text-lg neon-text whitespace-nowrap cursor-pointer"
           >
-            HM<span className="text-[#00a86b] dark:text-[#00f5a0]">.</span>
+            HM<span className="text-cyan-700 dark:text-primary">.</span>
           </button>
 
           {/* Desktop Links */}
@@ -94,14 +94,14 @@ export function Navbar() {
                   className={cn(
                     "relative px-4 py-1.5 text-sm font-bold rounded-lg transition-colors duration-200 font-mono",
                     isActive
-                      ? "text-[#008855] dark:text-[#00f5a0]"
+                      ? "text-cyan-800 dark:text-primary"
                       : "text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white"
                   )}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-[#00a86b]/15 dark:bg-[#00f5a0]/10 border border-[#00a86b]/40 dark:border-[#00f5a0]/30 rounded-lg"
+                      className="absolute inset-0 bg-cyan-700/15 dark:bg-primary/10 border border-cyan-700/40 dark:border-primary/30 rounded-lg"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -120,7 +120,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               onMouseEnter={() => sound.playHover()}
               onClick={() => sound.playClick()}
-              className="hidden lg:inline-flex btn-outline text-xs py-2 px-4 font-mono font-bold text-slate-950 dark:text-white border-slate-300 dark:border-[#00f5a0]/40 shadow-sm"
+              className="hidden lg:inline-flex btn-outline text-xs py-2 px-4 font-mono font-bold text-slate-950 dark:text-white border-slate-300 dark:border-primary/40 shadow-sm"
             >
               Resume.pdf
             </a>
@@ -156,7 +156,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-16 sm:top-20 left-3 right-3 sm:left-4 sm:right-4 z-[99] bg-white/95 dark:bg-[#0d0d1f]/95 glass border border-slate-200 dark:border-white/10 rounded-2xl p-5 flex flex-col gap-2 lg:hidden shadow-2xl backdrop-blur-xl"
+            className="fixed top-16 sm:top-20 left-3 right-3 sm:left-4 sm:right-4 z-[99] bg-white/95 dark:bg-surface/95 glass border border-slate-200 dark:border-white/10 rounded-2xl p-5 flex flex-col gap-2 lg:hidden shadow-2xl backdrop-blur-xl"
           >
             {navLinks.map((link, i) => (
               <motion.button
@@ -168,7 +168,7 @@ export function Navbar() {
                 className={cn(
                   "text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors font-mono",
                   activeSection === link.href.replace("#", "")
-                    ? "text-[#008855] dark:text-[#00f5a0] bg-emerald-500/10"
+                    ? "text-cyan-800 dark:text-primary bg-cyan-500/10"
                     : "text-slate-700 dark:text-text-secondary hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
                 )}
               >
@@ -180,7 +180,7 @@ export function Navbar() {
               href={personalInfo.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-emerald text-center text-sm py-3 font-mono font-bold justify-center"
+              className="btn-primary text-center text-sm py-3 font-mono font-bold justify-center"
             >
               Download Resume.pdf
             </a>

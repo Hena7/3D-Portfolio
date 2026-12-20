@@ -7,9 +7,9 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative border-t border-slate-200 dark:border-white/5 bg-white dark:bg-[#050510] overflow-hidden transition-colors duration-300">
-      {/* Glow highlight on top edge (Emerald) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-[#00a86b]/40 dark:via-[#00f5a0]/60 to-transparent" />
+    <footer className="relative border-t border-slate-200 dark:border-white/5 bg-white dark:bg-[#050816] overflow-hidden transition-colors duration-300">
+      {/* Glow highlight on top edge (Cyan) */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-cyan-700/40 dark:via-primary/60 to-transparent" />
 
       <div className="container-max px-4 pt-8 pb-20 sm:pb-12 md:py-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
         {/* Left Side */}

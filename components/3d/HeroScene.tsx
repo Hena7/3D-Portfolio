@@ -55,12 +55,12 @@ export function HeroScene({
       style={{ background: "transparent" }}
     >
       <Suspense fallback={null}>
-        {/* ── Lighting Rig (Zero Purple, Theme Adaptive) ── */}
+        {/* ── Lighting Rig (Theme Adaptive) ── */}
 
         {/* Ambient lighting */}
         <ambientLight
           intensity={isDark ? 0.16 : 0.8}
-          color={isDark ? "#051015" : "#e2e8f0"}
+          color={isDark ? "#0f172a" : "#e2e8f0"}
         />
 
         {/* Cool key light from upper-left */}
@@ -74,25 +74,25 @@ export function HeroScene({
         <pointLight
           position={[3, 2, 5]}
           intensity={isDark ? 1.4 : 1.8}
-          color="#00d4ff"
+          color="#22d3ee"
           distance={15}
           decay={2}
         />
 
-        {/* Cyber Emerald counter-light from behind */}
+        {/* Violet counter-light from behind */}
         <pointLight
           position={[-3, 1, -7]}
           intensity={isDark ? 2.2 : 2.5}
-          color="#00f5a0"
+          color="#8b5cf6"
           distance={15}
           decay={2}
         />
 
-        {/* Solar Amber accent — bottom right */}
+        {/* Indigo accent — bottom right */}
         <pointLight
           position={[6, -3, 2]}
           intensity={isDark ? 1.0 : 1.4}
-          color="#ffb800"
+          color="#818cf8"
           distance={12}
           decay={2}
         />
@@ -138,7 +138,7 @@ export function HeroScene({
               rotation-x={Math.PI / 2}
               position={[0, 5, -9]}
               scale={2}
-              color={isDark ? "#00d4ff" : "#38bdf8"}
+              color={isDark ? "#22d3ee" : "#38bdf8"}
             />
             <Lightformer
               form="ring"
@@ -146,14 +146,14 @@ export function HeroScene({
               rotation-y={Math.PI / 2}
               position={[-5, 1, -1]}
               scale={2}
-              color={isDark ? "#00f5a0" : "#ffffff"}
+              color={isDark ? "#8b5cf6" : "#ffffff"}
             />
             <Lightformer
               form="rect"
               intensity={isDark ? 2.0 : 1.2}
               position={[10, 1, 0]}
               scale={8}
-              color={isDark ? "#00d4ff" : "#cbd5e1"}
+              color={isDark ? "#22d3ee" : "#cbd5e1"}
               target={[0, 0, 0]}
             />
             <Lightformer
@@ -161,7 +161,7 @@ export function HeroScene({
               intensity={isDark ? 1.5 : 0.8}
               position={[0, -5, 0]}
               scale={3}
-              color={isDark ? "#ffb800" : "#f8fafc"}
+              color={isDark ? "#818cf8" : "#f8fafc"}
             />
           </group>
         </Environment>

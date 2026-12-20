@@ -67,7 +67,7 @@ export function Particles() {
   const material = useMemo(
     () =>
       new THREE.PointsMaterial({
-        color: "#00d4ff",
+        color: "#22d3ee",
         size: 0.028,
         sizeAttenuation: true,
         transparent: true,

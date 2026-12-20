@@ -45,7 +45,7 @@ export default function RootLayout({
           <div className="grid-bg" aria-hidden="true" />
           <div className="noise" aria-hidden="true" />
 
-          {/* Ambient glow orbs (Zero Purple: Cyan, Emerald, Amber) */}
+          {/* Midnight Cyber ambient light */}
           <div
             className="glow-orb"
             style={{
@@ -53,7 +53,7 @@ export default function RootLayout({
               height: "600px",
               top: "-200px",
               left: "-100px",
-              background: "rgba(0, 212, 255, 0.08)",
+              background: "rgba(59, 130, 246, 0.12)",
             }}
             aria-hidden="true"
           />
@@ -62,9 +62,9 @@ export default function RootLayout({
             style={{
               width: "550px",
               height: "550px",
-              bottom: "10%",
+              top: "8%",
               right: "-150px",
-              background: "rgba(0, 245, 160, 0.08)",
+              background: "rgba(139, 92, 246, 0.14)",
             }}
             aria-hidden="true"
           />
@@ -75,7 +75,7 @@ export default function RootLayout({
               height: "400px",
               top: "45%",
               left: "-150px",
-              background: "rgba(255, 184, 0, 0.04)",
+              background: "rgba(59, 130, 246, 0.06)",
             }}
             aria-hidden="true"
           />

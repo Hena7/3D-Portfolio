@@ -9,22 +9,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#050510",
-        surface: "#0d0d1f",
-        "surface-2": "#13132a",
-        border: "#1e1e3f",
+        background: "#050816",
+        surface: "#0f172a",
+        "surface-2": "#17223b",
+        border: "#263451",
         primary: {
-          DEFAULT: "#00d4ff",
-          dark: "#0099bb",
-          glow: "rgba(0,212,255,0.3)",
+          DEFAULT: "#22d3ee",
+          dark: "#0e7490",
+          glow: "rgba(34,211,238,0.3)",
         },
         accent: {
+          violet: "#8b5cf6",
           pink: "#ff006e",
-          emerald: "#00f5a0",
+          emerald: "#34d399",
           "emerald-light": "#5dfdc7",
           amber: "#ffb800",
           "amber-light": "#ffcf52",
-          cyan: "#00d4ff",
+          cyan: "#22d3ee",
         },
         text: {
           primary: "var(--color-text-primary)",
@@ -55,9 +56,9 @@ const config: Config = {
           "50%": { transform: "translateY(-20px)" },
         },
         glow: {
-          "0%": { boxShadow: "0 0 5px #00d4ff, 0 0 10px #00d4ff" },
+          "0%": { boxShadow: "0 0 5px #22d3ee, 0 0 10px #22d3ee" },
           "100%": {
-            boxShadow: "0 0 20px #00d4ff, 0 0 40px #00d4ff, 0 0 60px #00d4ff",
+            boxShadow: "0 0 20px #22d3ee, 0 0 40px #22d3ee, 0 0 60px #22d3ee",
           },
         },
         shimmer: {
@@ -90,21 +91,21 @@ const config: Config = {
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
         "neon-gradient":
-          "linear-gradient(135deg, #00f5a0 0%, #00d4ff 50%, #0284c7 100%)",
+          "linear-gradient(135deg, #22d3ee 0%, #60a5fa 48%, #8b5cf6 100%)",
         "amber-gradient":
           "linear-gradient(135deg, #ffb800 0%, #ff7700 100%)",
         "glass-gradient":
           "linear-gradient(rgba(255,255,255,0.05), rgba(255,255,255,0.02))",
         "card-gradient":
-          "linear-gradient(135deg, rgba(13,13,31,0.8) 0%, rgba(19,19,42,0.6) 100%)",
+          "linear-gradient(135deg, rgba(15,23,42,0.8) 0%, rgba(23,34,59,0.6) 100%)",
       },
       backdropBlur: {
         xs: "2px",
       },
       boxShadow: {
-        neon: "0 0 20px rgba(0,212,255,0.4), 0 0 40px rgba(0,212,255,0.1)",
-        "neon-emerald":
-          "0 0 20px rgba(0,245,160,0.4), 0 0 40px rgba(0,245,160,0.1)",
+        neon: "0 0 16px rgba(34,211,238,0.24)",
+        "neon-violet":
+          "0 0 20px rgba(139,92,246,0.4), 0 0 40px rgba(139,92,246,0.1)",
         "neon-amber":
           "0 0 20px rgba(255,184,0,0.4), 0 0 40px rgba(255,184,0,0.1)",
         "neon-pink":
@@ -113,7 +114,7 @@ const config: Config = {
           "0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05)",
         card: "0 4px 24px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05)",
         "card-hover":
-          "0 8px 40px rgba(0,245,160,0.2), 0 0 0 1px rgba(0,245,160,0.25)",
+          "0 8px 40px rgba(139,92,246,0.2), 0 0 0 1px rgba(139,92,246,0.25)",
       },
     },
   },

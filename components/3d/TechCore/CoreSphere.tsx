@@ -65,7 +65,7 @@ export function CoreSphere({ hovered }: CoreSphereProps) {
       <Sphere ref={coreRef} args={[0.65, 64, 64]}>
         <meshStandardMaterial
           ref={matRef}
-          color="#00d4ff"
+          color="#22d3ee"
           emissive="#00aaff"
           emissiveIntensity={2.8}
           roughness={0.1}
@@ -78,7 +78,7 @@ export function CoreSphere({ hovered }: CoreSphereProps) {
       <Sphere ref={glowRef} args={[0.82, 32, 32]}>
         <meshStandardMaterial
           ref={glowMatRef}
-          color="#00d4ff"
+          color="#22d3ee"
           emissive="#00ccff"
           emissiveIntensity={1.5}
           transparent
@@ -92,7 +92,7 @@ export function CoreSphere({ hovered }: CoreSphereProps) {
       <mesh ref={icoRef}>
         <icosahedronGeometry args={[0.9, 1]} />
         <meshBasicMaterial
-          color={hovered ? "#00f5a0" : "#00d4ff"}
+          color={hovered ? "#8b5cf6" : "#22d3ee"}
           wireframe
           transparent
           opacity={hovered ? 0.22 : 0.13}
@@ -103,7 +103,7 @@ export function CoreSphere({ hovered }: CoreSphereProps) {
       <mesh ref={ico2Ref}>
         <icosahedronGeometry args={[1.15, 1]} />
         <meshBasicMaterial
-          color="#ffb800"
+          color="#818cf8"
           wireframe
           transparent
           opacity={hovered ? 0.12 : 0.06}
@@ -111,8 +111,8 @@ export function CoreSphere({ hovered }: CoreSphereProps) {
       </mesh>
 
       {/* ── Point light emanating from the core ── */}
-      <pointLight color="#00d4ff" intensity={hovered ? 6 : 4} distance={8} decay={2} />
-      <pointLight color="#00f5a0" intensity={2.5} distance={6} decay={2} position={[0, 0, 0]} />
+      <pointLight color="#22d3ee" intensity={hovered ? 6 : 4} distance={8} decay={2} />
+      <pointLight color="#8b5cf6" intensity={2.5} distance={6} decay={2} position={[0, 0, 0]} />
     </group>
   );
 }

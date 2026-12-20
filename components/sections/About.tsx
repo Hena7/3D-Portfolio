@@ -98,7 +98,7 @@ export function About() {
       label: "Experience",
       value: "AI-assisted Android security analysis",
       sub: "INSA · July 2026 – Present",
-      color: "text-emerald-600 dark:text-[#00f5a0]",
+      color: "text-cyan-600 dark:text-primary",
     },
     {
       icon: Code2,
@@ -112,7 +112,7 @@ export function About() {
       label: "Soft Skills",
       value: "Problem Solving, Fast Learner",
       sub: "Team Collaboration & Clear Communication",
-      color: "text-amber-600 dark:text-amber-400",
+      color: "text-violet-700 dark:text-violet-300",
     },
   ];
 
@@ -120,7 +120,7 @@ export function About() {
     <section id="about" className="section-padding container-max relative overflow-hidden">
       {/* Section Header */}
       <FadeIn className="mb-16">
-        <span className="font-mono text-[#00a86b] dark:text-[#00f5a0] text-sm tracking-widest uppercase font-bold">
+        <span className="font-mono text-cyan-700 dark:text-primary text-sm tracking-widest uppercase font-bold">
           01. About Me
         </span>
         <h2 className="section-title mt-2">
@@ -135,7 +135,7 @@ export function About() {
           <FadeIn delay={0.1}>
             <p className="text-slate-800 dark:text-slate-200 text-lg leading-relaxed font-bold">
               I&apos;m a dedicated{" "}
-              <span className="text-[#00a86b] dark:text-[#00f5a0] font-black">
+              <span className="text-cyan-700 dark:text-primary font-black">
                 Full-Stack Developer
               </span>{" "}
               specializing in React, Next.js, Node.js, and PostgreSQL.
@@ -149,7 +149,7 @@ export function About() {
 
           {/* Quick facts in Spotlight Card — Bold and High Contrast */}
           <FadeIn delay={0.2}>
-            <SpotlightCard className="p-6 sm:p-7 space-y-5 mt-4 bg-white dark:bg-[#0c1219]/90 border border-slate-300/90 dark:border-white/10 shadow-md dark:shadow-none">
+            <SpotlightCard className="p-6 sm:p-7 space-y-5 mt-4 bg-white dark:bg-surface/90 border border-slate-300/90 dark:border-white/10 shadow-md dark:shadow-none">
               {quickFacts.map(({ icon: Icon, label, value, sub, color }, idx) => (
                 <div
                   key={label}
@@ -201,7 +201,7 @@ export function About() {
         <FadeIn delay={0.1}>
           <div className="grid grid-cols-2 gap-4">
             {stats.map((stat) => (
-              <SpotlightCard key={stat.label} className="p-6 text-center bg-white dark:bg-[#0c1219]/90 border border-slate-300/80 dark:border-white/10 shadow-sm dark:shadow-none">
+              <SpotlightCard key={stat.label} className="p-6 text-center bg-white dark:bg-surface/90 border border-slate-300/80 dark:border-white/10 shadow-sm dark:shadow-none">
                 <AnimatedCounter {...stat} />
               </SpotlightCard>
             ))}
@@ -211,28 +211,28 @@ export function About() {
         <div id="experience" className="scroll-mt-28">
           <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Experience &amp; Education</h2>
           <div className="relative">
-          {/* Vertical line (Emerald to Cyan) */}
-          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#00a86b] dark:from-[#00f5a0] via-[#0284c7] dark:via-[#00d4ff] to-transparent" />
+          {/* Vertical line (Cyan to Violet) */}
+          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-700 dark:from-primary via-violet-600 dark:via-accent-violet to-transparent" />
 
           <div className="space-y-6">
             {timeline.map((item, i) => (
               <FadeIn key={i} delay={i * 0.1}>
                 <div className="relative pl-12">
                   {/* Dot */}
-                  <div className="absolute left-0 top-1 w-8 h-8 rounded-full bg-white dark:bg-[#080d14] border-2 border-[#00a86b] dark:border-[#00f5a0] flex items-center justify-center shadow-md dark:shadow-none">
+                  <div className="absolute left-0 top-1 w-8 h-8 rounded-full bg-white dark:bg-surface border-2 border-cyan-700 dark:border-primary flex items-center justify-center shadow-md dark:shadow-none">
                     {item.type === "work" ? (
-                      <Briefcase size={14} className="text-[#00a86b] dark:text-[#00f5a0]" strokeWidth={2.5} />
+                      <Briefcase size={14} className="text-cyan-700 dark:text-primary" strokeWidth={2.5} />
                     ) : (
-                      <GraduationCap size={14} className="text-[#0284c7] dark:text-[#00d4ff]" strokeWidth={2.5} />
+                      <GraduationCap size={14} className="text-[#0284c7] dark:text-primary" strokeWidth={2.5} />
                     )}
                   </div>
 
-                  <SpotlightCard className="p-5 group bg-white dark:bg-[#0c1219]/90 border border-slate-300/80 dark:border-white/10 shadow-sm dark:shadow-none">
+                  <SpotlightCard className="p-5 group bg-white dark:bg-surface/90 border border-slate-300/80 dark:border-white/10 shadow-sm dark:shadow-none">
                     <div className="flex items-start justify-between gap-2 mb-1.5 flex-wrap">
-                      <h3 className="font-bold text-slate-950 dark:text-white text-base group-hover:text-[#00a86b] dark:group-hover:text-[#00f5a0] transition-colors">
+                      <h3 className="font-bold text-slate-950 dark:text-white text-base group-hover:text-cyan-700 dark:group-hover:text-primary transition-colors">
                         {item.title}
                       </h3>
-                      <span className="font-mono text-xs font-bold text-[#008855] dark:text-[#00f5a0] px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-white/5 border border-emerald-200 dark:border-white/10 whitespace-nowrap">
+                      <span className="font-mono text-xs font-bold text-cyan-800 dark:text-primary px-2.5 py-0.5 rounded-full bg-cyan-50 dark:bg-white/5 border border-cyan-200 dark:border-white/10 whitespace-nowrap">
                         {item.year}
                       </span>
                     </div>
