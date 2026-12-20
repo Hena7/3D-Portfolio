@@ -10,6 +10,7 @@ import { personalInfo } from "@/lib/data";
 const navLinks = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
@@ -59,7 +60,7 @@ export function Navbar() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className={cn(
             "pointer-events-auto transition-all duration-300 rounded-2xl flex items-center justify-between",
-            "w-full max-w-4xl px-4 sm:px-6 py-2.5 sm:py-3",
+            "w-full max-w-5xl px-4 sm:px-6 py-2.5 sm:py-3",
             scrolled
               ? "glass shadow-glass border border-slate-200/80 dark:border-white/10"
               : "bg-white/70 dark:bg-[#0d0d1f]/60 backdrop-blur-md border border-slate-200/60 dark:border-white/10 sm:bg-transparent sm:border-transparent sm:backdrop-blur-none"
@@ -78,7 +79,7 @@ export function Navbar() {
           </button>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
               const id = link.href.replace("#", "");
               const isActive = activeSection === id;
@@ -119,7 +120,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               onMouseEnter={() => sound.playHover()}
               onClick={() => sound.playClick()}
-              className="hidden md:inline-flex btn-outline text-xs py-2 px-4 font-mono font-bold text-slate-950 dark:text-white border-slate-300 dark:border-[#00f5a0]/40 shadow-sm"
+              className="hidden lg:inline-flex btn-outline text-xs py-2 px-4 font-mono font-bold text-slate-950 dark:text-white border-slate-300 dark:border-[#00f5a0]/40 shadow-sm"
             >
               Resume.pdf
             </a>
@@ -127,7 +128,7 @@ export function Navbar() {
             {/* Mobile Hamburger */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden flex flex-col justify-center items-center gap-1.5 p-2 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer ml-1"
+              className="lg:hidden flex flex-col justify-center items-center gap-1.5 p-2 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer ml-1"
               aria-label="Toggle menu"
             >
               <motion.span
@@ -155,7 +156,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-16 sm:top-20 left-3 right-3 sm:left-4 sm:right-4 z-[99] bg-white/95 dark:bg-[#0d0d1f]/95 glass border border-slate-200 dark:border-white/10 rounded-2xl p-5 flex flex-col gap-2 md:hidden shadow-2xl backdrop-blur-xl"
+            className="fixed top-16 sm:top-20 left-3 right-3 sm:left-4 sm:right-4 z-[99] bg-white/95 dark:bg-[#0d0d1f]/95 glass border border-slate-200 dark:border-white/10 rounded-2xl p-5 flex flex-col gap-2 lg:hidden shadow-2xl backdrop-blur-xl"
           >
             {navLinks.map((link, i) => (
               <motion.button

@@ -7,9 +7,9 @@ import { TelemetryHUD } from "@/components/ui/TelemetryHUD";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Henock M. — Full Stack Developer",
+  title: "Henok Mekonnen Berhe — Full Stack Developer",
   description:
-    "Portfolio of Henock M., a passionate Full Stack Developer specializing in React, Next.js, and Spring Boot. Building exceptional digital products.",
+    "Portfolio of Henok Mekonnen Berhe, a passionate Full Stack Developer specializing in React, Next.js, and Spring Boot. Building exceptional digital products.",
   keywords: [
     "Full Stack Developer",
     "React",
@@ -18,16 +18,16 @@ export const metadata: Metadata = {
     "TypeScript",
     "Portfolio",
   ],
-  authors: [{ name: "Henock M." }],
+  authors: [{ name: "Henok Mekonnen Berhe" }],
   openGraph: {
-    title: "Henock M. — Full Stack Developer",
+    title: "Henok Mekonnen Berhe — Full Stack Developer",
     description: "Building exceptional digital products.",
     type: "website",
     url: "https://henockm.dev",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Henock M. — Full Stack Developer",
+    title: "Henok Mekonnen Berhe — Full Stack Developer",
     description: "Building exceptional digital products.",
   },
 };

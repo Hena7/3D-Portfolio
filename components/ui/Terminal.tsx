@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { sound } from "@/lib/audio";
 import { Terminal as TerminalIcon, Sparkles, CornerDownLeft } from "lucide-react";
-import { personalInfo } from "@/lib/data";
+import { personalInfo, timeline } from "@/lib/data";
 
 interface HistoryItem {
   command: string;
@@ -18,7 +18,7 @@ export function Terminal() {
       output: (
         <div className="space-y-1 text-xs">
           <p className="text-[#00a86b] dark:text-[#00f5a0] font-semibold">
-            HENOCK-OS v4.2.0-LTS [Quantum Terminal Active]
+            HENOK-OS v4.2.0-LTS [Quantum Terminal Active]
           </p>
           <p className="text-slate-600 dark:text-text-secondary">
             Welcome, visitor. Type <span className="text-[#0099bb] dark:text-[#00d4ff] font-bold">help</span> or click a quick-action command below.
@@ -56,6 +56,7 @@ export function Terminal() {
             <p className="text-slate-900 dark:text-white font-semibold">Available Commands:</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
               <div><span className="text-[#00a86b] dark:text-[#00f5a0]">bio</span> - Who I am</div>
+              <div><span className="text-emerald-600 dark:text-emerald-400">experience</span> - INSA work</div>
               <div><span className="text-[#0099bb] dark:text-[#00d4ff]">skills</span> - Tech stack breakdown</div>
               <div><span className="text-[#d97706] dark:text-[#ffb800]">projects</span> - Featured architectures</div>
               <div><span className="text-emerald-600 dark:text-emerald-400">contact</span> - Get in touch</div>
@@ -71,12 +72,26 @@ export function Terminal() {
           <div className="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
             <p><strong className="text-slate-950 dark:text-white font-bold">Name:</strong> {personalInfo.name}</p>
             <p><strong className="text-slate-950 dark:text-white font-bold">Role:</strong> Full-Stack Developer</p>
-            <p><strong className="text-slate-950 dark:text-white font-bold">Education:</strong> Bachelor of Engineer in Software Engineering, Mekelle University (2027)</p>
-            <p><strong className="text-slate-950 dark:text-white font-bold">Experience:</strong> Software Engineering Intern @ INSA (Information Network Security Administration)</p>
+            <p><strong className="text-slate-950 dark:text-white font-bold">Education:</strong> B.Sc. in Software Engineering, Mekelle University (2027)</p>
+            <p><strong className="text-slate-950 dark:text-white font-bold">Experience:</strong> INSA · AI-assisted Android security analysis (Jul 2026 – Present) · Software Engineering Intern (Feb – Jun 2026)</p>
             <p><strong className="text-slate-950 dark:text-white font-bold">Location:</strong> {personalInfo.location}</p>
             <p className="text-[#008855] dark:text-[#00f5a0] pt-1 font-semibold">
               &quot;Specializing in React, Next.js, Node.js, and PostgreSQL. Passionate about solving real-world problems through clean architecture and modern development practices.&quot;
             </p>
+          </div>
+        );
+        break;
+
+      case "experience":
+        output = (
+          <div className="space-y-3 text-xs text-slate-700 dark:text-slate-300">
+            {timeline.filter(item => item.type === "work").map(item => (
+              <div key={item.year}>
+                <p className="font-bold text-emerald-700 dark:text-emerald-300">{item.title}</p>
+                <p className="my-1">INSA · {item.year}</p>
+                <p>{item.description}</p>
+              </div>
+            ))}
           </div>
         );
         break;
@@ -192,7 +207,7 @@ export function Terminal() {
       {/* Quick Action Chips */}
       <div className="px-4 py-2 bg-slate-100/80 dark:bg-black/50 border-t border-slate-200 dark:border-white/5 flex flex-wrap gap-1.5 items-center transition-colors duration-300">
         <span className="text-[10px] text-slate-500 dark:text-text-muted uppercase tracking-wider mr-1">Quick:</span>
-        {["help", "bio", "skills", "projects", "contact", "clear"].map((cmd) => (
+        {["help", "bio", "experience", "skills", "projects", "contact", "clear"].map((cmd) => (
           <button
             key={cmd}
             type="button"

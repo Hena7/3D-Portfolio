@@ -89,15 +89,15 @@ export function About() {
     {
       icon: GraduationCap,
       label: "Education",
-      value: "B.E. in Software Engineering",
+      value: "B.Sc. in Software Engineering",
       sub: "Mekelle University (Expected: June 2027)",
       color: "text-blue-600 dark:text-blue-400",
     },
     {
       icon: Briefcase,
       label: "Experience",
-      value: "Software Engineering Intern",
-      sub: "INSA (Information Network Security Admin)",
+      value: "AI-assisted Android security analysis",
+      sub: "INSA · July 2026 – Present",
       color: "text-emerald-600 dark:text-[#00f5a0]",
     },
     {
@@ -208,8 +208,9 @@ export function About() {
           </div>
         </FadeIn>
 
-        {/* Timeline */}
-        <div className="relative">
+        <div id="experience" className="scroll-mt-28">
+          <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-6">Experience &amp; Education</h2>
+          <div className="relative">
           {/* Vertical line (Emerald to Cyan) */}
           <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#00a86b] dark:from-[#00f5a0] via-[#0284c7] dark:via-[#00d4ff] to-transparent" />
 
@@ -246,6 +247,7 @@ export function About() {
               </FadeIn>
             ))}
           </div>
+        </div>
         </div>
       </div>
     </section>
