@@ -19,7 +19,12 @@ import {
 } from "lucide-react";
 import { personalInfo, projects } from "@/lib/data";
 import { sound } from "@/lib/audio";
-import type { SceneMode } from "@/components/3d/HeroScene";
+import {
+  scenes,
+  layers,
+  branches,
+  type SceneMode,
+} from "@/components/3d/sceneOptions";
 
 // Lazy-load the 3D canvas — prevents SSR issues with Three.js
 const HeroScene = dynamic(
@@ -51,6 +56,8 @@ const itemVariants = {
 
 export function Hero() {
   const [sceneMode, setSceneMode] = useState<SceneMode>("workspace");
+  const [selected, setSelected] = useState(0);
+  const options = sceneMode === "git" ? branches : layers;
   const [terminal, setTerminal] = useState(false);
   const [projectIndex, setProjectIndex] = useState<number | null>(null);
   const project = projectIndex === null ? undefined : projects[projectIndex];
@@ -84,17 +91,14 @@ export function Hero() {
         <div className="lg:order-last flex flex-col items-center min-w-0">
           <div className="relative z-20">
             <div className="flex items-center gap-1 p-1 rounded-xl bg-white/85 dark:bg-surface/85 glass border border-slate-200 dark:border-white/10 backdrop-blur-md shadow-card transition-colors duration-300">
-              {[
-                { id: "workspace", label: "Dev Desk" },
-                { id: "core", label: "Quantum Core" },
-                { id: "city", label: "Holo Planet" },
-              ].map((mode) => (
+              {scenes.map((mode) => (
                 <button
                   key={mode.id}
                   aria-pressed={sceneMode === mode.id}
                   onClick={() => {
                     sound.playModeSwitch();
-                    setSceneMode(mode.id as SceneMode);
+                    if (sceneMode !== mode.id) setSelected(0);
+                    setSceneMode(mode.id);
                   }}
                   onMouseEnter={() => sound.playHover()}
                   className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-medium transition-all whitespace-nowrap ${
@@ -113,6 +117,8 @@ export function Hero() {
             <div className="absolute inset-0">
               <HeroScene
                 activeScene={sceneMode}
+                selected={selected}
+                onSelect={setSelected}
                 project={project}
                 terminal={terminal}
                 toggle={toggle}
@@ -121,7 +127,44 @@ export function Hero() {
           </div>
           <div className="flex flex-col items-center gap-2 font-mono text-xs text-slate-600 dark:text-slate-300 w-full">
             {sceneMode !== "workspace" ? (
-              <span>Drag to rotate</span>
+              <>
+                <div
+                  role="group"
+                  aria-label={
+                    sceneMode === "git" ? "Git branches" : "Server layers"
+                  }
+                  className="flex justify-center gap-2"
+                >
+                  {options.map(({ name, color }, i) => (
+                    <button
+                      key={name}
+                      type="button"
+                      className={
+                        control +
+                        " aria-pressed:bg-cyan-500/10 aria-pressed:font-bold"
+                      }
+                      aria-pressed={selected === i}
+                      style={{
+                        borderColor: selected === i ? color : undefined,
+                      }}
+                      onClick={() => setSelected(i)}
+                    >
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: color }}
+                      />
+                      {name}
+                    </button>
+                  ))}
+                </div>
+                <span aria-live="polite" className="text-center">
+                  {options[selected].detail}
+                </span>
+                <span>
+                  Drag to rotate · Tap a{" "}
+                  {sceneMode === "git" ? "branch" : "layer"}
+                </span>
+              </>
             ) : project && projectIndex !== null ? (
               <div
                 role="group"

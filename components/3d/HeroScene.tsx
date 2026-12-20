@@ -1,7 +1,7 @@
 "use client";
 
 import type { Project } from "@/lib/data";
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef, type ComponentRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import {
   Stars,
@@ -9,41 +9,31 @@ import {
   Lightformer,
   OrbitControls,
 } from "@react-three/drei";
-import {
-  EffectComposer,
-  Bloom,
-  Noise,
-  Vignette,
-} from "@react-three/postprocessing";
-import { useMousePosition } from "@/hooks/useMousePosition";
+import { ServerRack } from "./ServerRack";
+import { GitFlow } from "./GitFlow";
+import type { SceneMode, Selection } from "./sceneOptions";
 import { useTheme } from "@/components/ui/ThemeProvider";
-import { TechCore } from "./TechCore";
 import { FloatingWorkspace } from "./workspace/FloatingWorkspace";
-import { MiniCity } from "./mini-city/MiniCity";
 
-export type SceneMode = "core" | "workspace" | "city";
-
-interface HeroSceneProps {
+interface HeroSceneProps extends Selection {
   activeScene?: SceneMode;
   project?: Project;
   terminal: boolean;
   toggle: () => void;
 }
 
-/**
- * HeroScene — Three.js Canvas for the portfolio hero section.
- * Supports dynamic switching between:
- *   1. TechCore (Abstract digital quantum sphere)
- *   2. FloatingWorkspace (Interactive developer workstation)
- *   3. MiniCity (Cyberpunk floating island city)
- */
 export function HeroScene({
   activeScene = "workspace",
+  selected,
+  onSelect,
   project,
   terminal,
   toggle,
 }: HeroSceneProps) {
-  const { normalX, normalY } = useMousePosition();
+  const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
+  useEffect(() => {
+    controls.current?.reset();
+  }, [activeScene]);
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
@@ -111,8 +101,8 @@ export function HeroScene({
         )}
 
         {/* ── Dynamic 3D Scene Composition ── */}
-        {activeScene === "core" && (
-          <TechCore mouseX={normalX} mouseY={normalY} />
+        {activeScene === "servers" && (
+          <ServerRack selected={selected} onSelect={onSelect} />
         )}
 
         {activeScene === "workspace" && (
@@ -123,10 +113,8 @@ export function HeroScene({
           />
         )}
 
-        {activeScene === "city" && (
-          <group position={[0, -0.7, 0]} scale={0.88}>
-            <MiniCity mouseX={normalX} mouseY={normalY} />
-          </group>
+        {activeScene === "git" && (
+          <GitFlow selected={selected} onSelect={onSelect} />
         )}
 
         {/* ── Environment map for metallic reflections (Procedural, zero remote network fetch) ── */}
@@ -168,27 +156,15 @@ export function HeroScene({
 
         {/* ── Interactive gentle orbit controls ── */}
         <OrbitControls
-          key={activeScene}
+          ref={controls}
           enablePan={false}
           enableZoom={false}
+          minAzimuthAngle={activeScene === "workspace" ? -Infinity : -0.85}
+          maxAzimuthAngle={activeScene === "workspace" ? Infinity : 0.85}
           rotateSpeed={0.5}
           maxPolarAngle={Math.PI / 1.7}
           minPolarAngle={Math.PI / 3}
         />
-
-        {/* ── Post-processing ── */}
-        {activeScene !== "workspace" && (
-          <EffectComposer>
-            <Bloom
-              luminanceThreshold={isDark ? 0.55 : 0.65}
-              mipmapBlur
-              intensity={isDark ? 2.0 : 1.2}
-              radius={0.75}
-            />
-            <Noise opacity={isDark ? 0.03 : 0.015} />
-            <Vignette offset={0.28} darkness={isDark ? 0.55 : 0} />
-          </EffectComposer>
-        )}
       </Suspense>
     </Canvas>
   );
